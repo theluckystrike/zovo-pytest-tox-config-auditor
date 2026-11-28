@@ -213,7 +213,7 @@ function parsePytestToxConfig(input, fileName = 'tox.ini') {
             'CI Hygiene',
             'pytest-addopts-pdb',
             `${sec.name}.${entry.key}`,
-            'Interactive debugger flag (--pdb/--trace) in addopts will hang non-interactive CI pipelines.',
+            'Interactive debugger flag (pdb or trace) in addopts will hang non-interactive CI pipelines.',
             entry.line,
           ));
         }
@@ -223,7 +223,7 @@ function parsePytestToxConfig(input, fileName = 'tox.ini') {
             'Coverage',
             'pytest-addopts-nocov',
             `${sec.name}.${entry.key}`,
-            '--no-cov in addopts disables coverage collection by default.',
+            'The no-cov option in addopts disables coverage collection by default.',
             entry.line,
           ));
         }
