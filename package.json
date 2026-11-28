@@ -1,0 +1,289 @@
+{
+  "name": "zovo-pytest-tox-config-auditor",
+  "displayName": "Pytest & Tox Config Auditor",
+  "description": "Inspect pytest.ini, tox.ini, setup.cfg, .coveragerc and pip.conf files offline in VS Code: pip TLS, passenv leaks, coverage thresholds and CI hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-pytest-tox-config-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-pytest-tox-config-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-pytest-tox-config-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "pytest",
+    "tox",
+    "python",
+    "coverage",
+    "pip",
+    "setup.cfg",
+    "testing",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-pytesttox.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-pytesttox.viewer",
+        "displayName": "Pytest & Tox Config Auditor",
+        "selector": [
+          { "filenamePattern": "pytest.ini" },
+          { "filenamePattern": "tox.ini" },
+          { "filenamePattern": "setup.cfg" },
+          { "filenamePattern": ".coveragerc" },
+          { "filenamePattern": "pip.conf" },
+          { "filenamePattern": "pip.ini" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPytestTox.openWith",
+        "title": "Open in Pytest & Tox Config Auditor",
+        "category": "Pytest & Tox Config Auditor",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoPytestTox.openSample",
+        "title": "Open the Sample Tox Config",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.openWalkthrough",
+        "title": "Get Started",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.auditPytestToxConfig",
+        "title": "Audit Pytest and Tox config (Pro, 1 free try)",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.diffPytestToxConfig",
+        "title": "Compare two Python test configs (Pro, 1 free try)",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.exportPytestToxInventory",
+        "title": "Export Python test config report (Pro, 1 free try)",
+        "category": "Pytest & Tox Config Auditor"
+      },
+      {
+        "command": "zovoPytestTox.zovoPro.auditPytestToxConfig",
+        "title": "Zovo Pro: Audit Pytest and Tox config"
+      },
+      {
+        "command": "zovoPytestTox.zovoPro.diffPytestToxConfig",
+        "title": "Zovo Pro: Compare two Python test configs"
+      },
+      {
+        "command": "zovoPytestTox.zovoPro.exportPytestToxInventory",
+        "title": "Zovo Pro: Export Python test config report"
+      },
+      {
+        "command": "zovoPytestTox.zovoTitle.auditPytestToxConfig",
+        "title": "Zovo Pro: Audit Pytest and Tox config"
+      },
+      {
+        "command": "zovoPytestTox.zovoTitle.diffPytestToxConfig",
+        "title": "Zovo Pro: Compare two Python test configs"
+      },
+      {
+        "command": "zovoPytestTox.zovoTitle.exportPytestToxInventory",
+        "title": "Zovo Pro: Export Python test config report"
+      },
+      {
+        "command": "zovoPytestTox.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPytestTox.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPytestTox.zovoTitle.auditPytestToxConfig",
+          "when": "activeCustomEditorId == 'zovo-pytesttox.viewer' && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPytestTox.zovoTitle.diffPytestToxConfig",
+          "when": "activeCustomEditorId == 'zovo-pytesttox.viewer' && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPytestTox.zovoTitle.exportPytestToxInventory",
+          "when": "activeCustomEditorId == 'zovo-pytesttox.viewer' && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPytestTox.openWith",
+          "when": "resourceFilename =~ /^(pytest\\.ini|tox\\.ini|setup\\.cfg|\\.coveragerc|pip\\.(conf|ini))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPytestTox.zovoPro.auditPytestToxConfig",
+          "when": "resourceFilename =~ /^(pytest\\.ini|tox\\.ini|setup\\.cfg|\\.coveragerc|pip\\.(conf|ini))$/i && !explorerResourceIsFolder && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPytestTox.zovoPro.diffPytestToxConfig",
+          "when": "resourceFilename =~ /^(pytest\\.ini|tox\\.ini|setup\\.cfg|\\.coveragerc|pip\\.(conf|ini))$/i && !explorerResourceIsFolder && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPytestTox.zovoPro.exportPytestToxInventory",
+          "when": "resourceFilename =~ /^(pytest\\.ini|tox\\.ini|setup\\.cfg|\\.coveragerc|pip\\.(conf|ini))$/i && !explorerResourceIsFolder && config.zovoPytestTox.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPytestTox.auditPytestToxConfig", "when": "config.zovoPytestTox.showProTools" },
+        { "command": "zovoPytestTox.diffPytestToxConfig", "when": "config.zovoPytestTox.showProTools" },
+        { "command": "zovoPytestTox.exportPytestToxInventory", "when": "config.zovoPytestTox.showProTools" },
+        { "command": "zovoPytestTox.zovoPro.auditPytestToxConfig", "when": "false" },
+        { "command": "zovoPytestTox.zovoPro.diffPytestToxConfig", "when": "false" },
+        { "command": "zovoPytestTox.zovoPro.exportPytestToxInventory", "when": "false" },
+        { "command": "zovoPytestTox.zovoTitle.auditPytestToxConfig", "when": "false" },
+        { "command": "zovoPytestTox.zovoTitle.diffPytestToxConfig", "when": "false" },
+        { "command": "zovoPytestTox.zovoTitle.exportPytestToxInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Pytest & Tox Config Auditor",
+      "properties": {
+        "zovoPytestTox.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Pytest, Tox, setup.cfg, coverage and pip config files up to this size open in Pytest & Tox Config Auditor."
+        },
+        "zovoPytestTox.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed sections, environments, options and findings shown on one page."
+        },
+        "zovoPytestTox.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPytestTox.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Python test config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPytestTox.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.pytesttox.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPytestTox.start",
+        "title": "Get started with Pytest & Tox Config Auditor",
+        "description": "Inspect pytest.ini, tox.ini, setup.cfg, .coveragerc and pip.conf files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Python test or pip config",
+            "description": "Click any pytest.ini, tox.ini, setup.cfg, .coveragerc, pip.conf or pip.ini file in the Explorer, or run Open in Pytest & Tox Config Auditor.\n[Open the sample Tox config](command:zovoPytestTox.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A tox.ini file open in the viewer showing test environments, options, coverage settings and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPytestTox.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
